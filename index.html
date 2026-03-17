@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgetpe | Growth Marketing Agency</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5; /* Indigo */
+      --secondary: #06b6d4; /* Cyan */
+      --accent: #f43f5e; /* Rose */
+      --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      --gradient-cta: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+      --card-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'DM Serif Display', serif;
+    }
+
+    /* Gradient Text Utility */
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Animated Background Shapes */
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      z-index: -1;
+      animation: float 15s infinite alternate;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      100% { transform: translateY(-30px) scale(1.1) rotate(10deg); }
+    }
+
+    /* Sticky CTA Button */
+    .btn-primary {
+      background: var(--gradient-cta);
+      color: white;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px -5px rgba(244, 63, 94, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px rgba(244, 63, 94, 0.5);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: 2px solid rgba(79, 70, 229, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.05);
+    }
+
+    /* Card Styles */
+    .service-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-brand);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--card-shadow);
+      border-color: transparent;
+    }
+
+    .service-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .service-card:hover .icon-box {
+      background: var(--gradient-brand);
+      color: white;
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      transition: all 0.4s ease;
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-brand);
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+    /* Page Transitions */
+    .page { display: none; opacity: 0; transition: opacity 0.4s; }
+    .page.active { display: block; opacity: 1; }
+    
+    /* Sticky Side CTA */
+    .side-cta {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg) translateX(50%);
+      transform-origin: right center;
+      background: var(--primary);
+      color: white;
+      padding: 8px 30px;
+      border-radius: 6px 6px 0 0;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .side-cta:hover { padding-right: 40px; background: #3730a3; }
+
+    /* Input Styles */
+    input, select, textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Side CTA -->
+  <div class="side-cta hidden lg:block" onclick="showPage('contact')">Let's Talk</div>
+
+  <!-- Navigation -->
+  <nav class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex justify-between items-center">
+        
+        <!-- Logo -->
+        <a href="#" onclick="showPage('home')" class="flex items-center gap-2 group">
+          <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="24" fill="url(#logoGrad)"/>
+            <path d="M30 75V25H55C66.0457 25 75 33.9543 75 45V45C75 56.0457 66.0457 65 55 65H45V75H30Z" fill="white"/>
+            <path d="M45 50V35H52.5C57.1944 35 61 38.8056 61 43.5V43.5C61 48.1944 57.1944 52 52.5 52H45V50Z" fill="url(#logoGrad)" fill-opacity="0.5"/>
+          </svg>
+          <span class="text-xl font-bold tracking-tight hidden sm:block">Budgetpe</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <button onclick="showPage('home')" class="nav-link active" data-page="home">Home</button>
+          <button onclick="showPage('about')" class="nav-link" data-page="about">About</button>
+          <button onclick="showPage('services')" class="nav-link" data-page="services">Services</button>
+          <button onclick="showPage('blog')" class="nav-link" data-page="blog">Blog</button>
+          <button onclick="showPage('contact')" class="nav-link" data-page="contact">Contact</button>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button onclick="showPage('contact')" class="btn-primary text-sm hidden md:block">Get Started</button>
+          
+          <!-- Mobile Menu Button -->
+          <button class="lg:hidden p-2" id="menuBtn" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform lg:hidden" id="mobileMenu">
+    <div class="p-6 pt-24 flex flex-col gap-6 text-2xl font-medium">
+      <button onclick="showPage('home'); closeMenu()">Home</button>
+      <button onclick="showPage('about'); closeMenu()">About</button>
+      <button onclick="showPage('services'); closeMenu()">Services</button>
+      <button onclick="showPage('blog'); closeMenu()">Blog</button>
+      <button onclick="showPage('contact'); closeMenu()">Contact</button>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <main class="pt-20">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      
+      <!-- Hero Section -->
+      <section class="relative min-h-[90vh] flex items-center overflow-hidden">
+        <!-- Decorative Shapes -->
+        <div class="bg-shape w-96 h-96 bg-indigo-200 top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="bg-shape w-[500px] h-[500px] bg-cyan-200 bottom-0 right-0 translate-x-1/3 translate-y-1/4" style="animation-delay: 2s;"></div>
+        <div class="bg-shape w-72 h-72 bg-rose-200 top-1/3 right-1/4" style="animation-delay: 4s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+          <div class="space-y-8 reveal">
+            <div class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-4 py-2 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+              <span class="text-sm font-medium text-slate-600">#1 Growth Marketing Agency</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight">
+              We Build <span class="gradient-text">Brands</span> That Dominate
+            </h1>
+            
+            <p class="text-lg text-slate-600 max-w-lg">
+              From visibility to revenue. We blend creative storytelling with data-driven strategy to scale your business beyond limits.
+            </p>
+            
+            <div class="flex flex-wrap gap-4">
+              <button onclick="showPage('contact')" class="btn-primary">Book Free Strategy Call</button>
+              <button onclick="document.getElementById('caseStudies').scrollIntoView({behavior: 'smooth'})" class="btn-secondary">View Our Work</button>
+            </div>
+            
+            <div class="flex items-center gap-4 pt-4">
+              <div class="flex -space-x-3">
+                <img src="https://i.pravatar.cc/100?img=1" class="w-10 h-10 rounded-full border-2 border-white" alt="Client">
+                <img src="https://i.pravatar.cc/100?img=2" class="w-10 h-10 rounded-full border-2 border-white" alt="Client">
+                <img src="https://i.pravatar.cc/100?img=3" class="w-10 h-10 rounded-full border-2 border-white" alt="Client">
+                <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-xs font-medium text-slate-500">+99</div>
+              </div>
+              <div>
+                <div class="text-sm font-semibold">Trusted by 100+ Brands</div>
+                <div class="text-xs text-slate-500">Verified Growth Partners</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Hero Image Composition -->
+          <div class="relative hidden lg:block reveal" style="transition-delay: 0.2s;">
+            <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border border-slate-100 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team Strategy" class="w-full aspect-[4/5] object-cover">
+              <div class="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs opacity-80">Latest Campaign ROI</p>
+                    <p class="text-2xl font-bold">5.2x Revenue</p>
+                  </div>
+                  <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Floating Card -->
+            <div class="absolute -left-8 bottom-20 bg-white p-4 rounded-xl shadow-xl z-20 max-w-[200px] transform -rotate-6 hover:rotate-0 transition-all">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <span class="font-semibold text-sm">Leads Generated</span>
+              </div>
+              <div class="text-3xl font-bold gradient-text">1,20,000+</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Budgetpe -->
+      <section class="py-24 bg-slate-50" id="why">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl mb-4">Why Brands Choose <span class="gradient-text">Budgetpe</span></h2>
+            <p class="text-slate-600">We don't just promise growth. We engineer it with precision, creativity, and relentless focus on ROI.</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-shadow reveal" style="transition-delay: 0.1s;">
+              <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6 text-3xl">
+                📊
+              </div>
+              <h3 class="text-xl font-bold mb-2">Data-Driven Strategy</h3>
+              <p class="text-slate-500">Every decision is backed by analytics. No guesswork, just measurable growth metrics.</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-shadow reveal" style="transition-delay: 0.2s;">
+              <div class="w-16 h-16 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-6 text-3xl">
+                💎
+              </div>
+              <h3 class="text-xl font-bold mb-2">Premium Execution</h3>
+              <p class="text-slate-500">World-class creative assets and tech implementation that elevates your brand image.</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-shadow reveal" style="transition-delay: 0.3s;">
+              <div class="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-6 text-3xl">
+                🚀
+              </div>
+              <h3 class="text-xl font-bold mb-2">ROI Focused</h3>
+              <p class="text-slate-500">We are obsessed with your returns. Our campaigns are built to maximize every rupee spent.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Snapshot -->
+      <section class="py-24" id="services-snap">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+            <div class="reveal">
+              <h2 class="text-4xl md:text-5xl mb-4">Our Core Services</h2>
+              <p class="text-slate-600 max-w-md">Comprehensive solutions designed to take your brand from zero to market leader.</p>
+            </div>
+            <button onclick="showPage('services')" class="btn-secondary reveal">View All Services</button>
+          </div>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div class="service-card group reveal">
+              <div class="icon-box">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Branding & Identity</h3>
+              <p class="text-slate-500 mb-4">Logos, visual identity, and brand strategy that make you unforgettable.</p>
+              <span class="text-indigo-600 font-semibold text-sm group-hover:underline">Explore →</span>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card group reveal" style="transition-delay: 0.1s;">
+              <div class="icon-box">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Performance Marketing</h3>
+              <p class="text-slate-500 mb-4">Google Ads, Meta Ads, and SEO campaigns that deliver ROI.</p>
+              <span class="text-indigo-600 font-semibold text-sm group-hover:underline">Explore →</span>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card group reveal" style="transition-delay: 0.2s;">
+              <div class="icon-box">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Website Development</h3>
+              <p class="text-slate-500 mb-4">High-converting websites and funnels built on WordPress & Shopify.</p>
+              <span class="text-indigo-600 font-semibold text-sm group-hover:underline">Explore →</span>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card group reveal" style="transition-delay: 0.3s;">
+              <div class="icon-box">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Influencer Marketing</h3>
+              <p class="text-slate-500 mb-4">Celebrity collaborations and influencer partnerships to boost trust.</p>
+              <span class="text-indigo-600 font-semibold text-sm group-hover:underline">Explore →</span>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="service-card group reveal" style="transition-delay: 0.4s;">
+              <div class="icon-box">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2 2 0 00-2-2h-2"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">PR & Media</h3>
+              <p class="text-slate-500 mb-4">Get featured in ABP, Hindustan Times, and top industry publications.</p>
+              <span class="text-indigo-600 font-semibold text-sm group-hover:underline">Explore →</span>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="service-card group reveal" style="transition-delay: 0.5s;">
+              <div class="icon-box">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Content & Production</h3>
+              <p class="text-slate-500 mb-4">Professional photoshoots, video production, and podcast services.</p>
+              <span class="text-indigo-600 font-semibold text-sm group-hover:underline">Explore →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="py-24 bg-gradient-to-br from-indigo-600 to-cyan-500 text-white relative overflow-hidden" id="caseStudies">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Real Results, Real Growth</h2>
+            <p class="max-w-xl mx-auto opacity-90">We let the numbers speak for our expertise.</p>
+          </div>
+          
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal" style="transition-delay: 0.1s;">
+              <div class="text-5xl md:text-6xl font-bold mb-2">5X</div>
+              <div class="uppercase text-sm tracking-wider opacity-80">Avg. Client Revenue</div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.2s;">
+              <div class="text-5xl md:text-6xl font-bold mb-2">10M+</div>
+              <div class="uppercase text-sm tracking-wider opacity-80">Reach Generated</div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.3s;">
+              <div class="text-5xl md:text-6xl font-bold mb-2">100+</div>
+              <div class="uppercase text-sm tracking-wider opacity-80">Brands Scaled</div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.4s;">
+              <div class="text-5xl md:text-6xl font-bold mb-2">1L+</div>
+              <div class="uppercase text-sm tracking-wider opacity-80">Leads Generated</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl mb-4">What Our Clients Say</h2>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow reveal">
+              <div class="flex gap-1 mb-4 text-amber-400">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+              <p class="text-slate-600 mb-6">"Budgetpe transformed our brand visibility and sales pipeline completely. Their strategic approach is unmatched."</p>
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/100?img=11" class="w-12 h-12 rounded-full" alt="Rahul Kumar">
+                <div>
+                  <div class="font-semibold">Rahul Kumar</div>
+                  <div class="text-sm text-slate-500">Founder, TechScale</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow reveal" style="transition-delay: 0.1s;">
+              <div class="flex gap-1 mb-4 text-amber-400">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+              <p class="text-slate-600 mb-6">"From zero to market leader in 8 months. Their PR and performance marketing expertise is unmatched."</p>
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/100?img=5" class="w-12 h-12 rounded-full" alt="Priya Sharma">
+                <div>
+                  <div class="font-semibold">Priya Sharma</div>
+                  <div class="text-sm text-slate-500">CEO, StyleCraft</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow reveal" style="transition-delay: 0.2s;">
+              <div class="flex gap-1 mb-4 text-amber-400">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+              <p class="text-slate-600 mb-6">"The ROI we achieved with Budgetpe's campaigns was phenomenal. They truly understand performance marketing."</p>
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/100?img=12" class="w-12 h-12 rounded-full" alt="Amit Mehta">
+                <div>
+                  <div class="font-semibold">Amit Mehta</div>
+                  <div class="text-sm text-slate-500">MD, GrowthHub</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="py-24">
+        <div class="max-w-5xl mx-auto px-6 text-center reveal">
+          <h2 class="text-4xl md:text-5xl mb-6">Ready to Scale Your Brand?</h2>
+          <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">Let's build your brand into a market leader. Book a free strategy call with our experts today.</p>
+          <button onclick="showPage('contact')" class="btn-primary text-lg px-10 py-4">Get Growth Plan</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="page">
+      <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <h1 class="text-4xl md:text-5xl mb-6">We Build Brands That <span class="gradient-text">Dominate Markets</span></h1>
+            <p class="text-lg text-slate-600 mb-6">Budgetpe is a full-stack digital marketing and branding agency focused on delivering real business growth, not just vanity metrics.</p>
+            <p class="text-lg text-slate-600 mb-8">We work with startups, enterprises, and personal brands to create impactful digital presence, strong brand identity, and revenue-driven strategies.</p>
+            
+            <div class="grid grid-cols-2 gap-6">
+              <div class="p-6 bg-slate-50 rounded-xl">
+                <h3 class="font-bold mb-2 text-indigo-600">Our Mission</h3>
+                <p class="text-sm text-slate-500">To help brands scale faster with smart marketing and powerful storytelling.</p>
+              </div>
+              <div class="p-6 bg-slate-50 rounded-xl">
+                <h3 class="font-bold mb-2 text-cyan-600">Our Vision</h3>
+                <p class="text-sm text-slate-500">To become India's leading performance-first branding agency.</p>
+              </div>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team Collaboration" class="rounded-3xl shadow-2xl border border-slate-100 w-full">
+          </div>
+        </div>
+      </section>
+      
+      <!-- Team Section -->
+      <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl mb-4">Meet The Experts</h2>
+            <p class="text-slate-600">The minds behind your brand's success.</p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-8">
+            <div class="text-center reveal" style="transition-delay: 0.1s;">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500&fit=crop" alt="Vikram Singh" class="w-full aspect-[4/5] object-cover rounded-2xl mb-4 shadow-lg">
+              <h3 class="font-bold text-lg">Vikram Singh</h3>
+              <p class="text-indigo-600 text-sm">Founder & CEO</p>
+            </div>
+            <div class="text-center reveal" style="transition-delay: 0.2s;">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500&fit=crop" alt="Ananya Rao" class="w-full aspect-[4/5] object-cover rounded-2xl mb-4 shadow-lg">
+              <h3 class="font-bold text-lg">Ananya Rao</h3>
+              <p class="text-indigo-600 text-sm">Creative Director</p>
+            </div>
+            <div class="text-center reveal" style="transition-delay: 0.3s;">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500&fit=crop" alt="Arjun Mehta" class="w-full aspect-[4/5] object-cover rounded-2xl mb-4 shadow-lg">
+              <h3 class="font-bold text-lg">Arjun Mehta</h3>
+              <p class="text-indigo-600 text-sm">Head of Performance</p>
+            </div>
+            <div class="text-center reveal" style="transition-delay: 0.4s;">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500&fit=crop" alt="Sneha Kapoor" class="w-full aspect-[4/5] object-cover rounded-2xl mb-4 shadow-lg">
+              <h3 class="font-bold text-lg">Sneha Kapoor</h3>
+              <p class="text-indigo-600 text-sm">PR & Media Head</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="page-services" class="page">
+      <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 reveal">
+            <h1 class="text-4xl md:text-5xl mb-4">Comprehensive Marketing Solutions</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto">End-to-end services designed to build, scale, and dominate your market.</p>
+          </div>
+          
+          <div class="space-y-24">
+            <!-- Service 1 -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center" id="branding">
+              <div class="reveal">
+                <span class="inline-block px-4 py-1 bg-indigo-100 text-indigo-600 rounded-full text-sm font-semibold mb-4">01</span>
+                <h2 class="text-3xl md:text-4xl mb-4">Branding & Creative</h2>
+                <p class="text-slate-600 mb-6">Create a brand identity that captivates, converts, and stands the test of time.</p>
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Logo Designing</li>
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Brand Guidelines Creation</li>
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Brand Strategy & Planning</li>
+                </ul>
+                <button onclick="showPage('contact')" class="btn-primary">Start Your Rebrand</button>
+              </div>
+              <div class="reveal-right">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Branding" class="rounded-2xl shadow-xl w-full">
+              </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center" id="performance">
+              <div class="reveal-left order-2 lg:order-1">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Performance Marketing" class="rounded-2xl shadow-xl w-full">
+              </div>
+              <div class="reveal order-1 lg:order-2">
+                <span class="inline-block px-4 py-1 bg-cyan-100 text-cyan-600 rounded-full text-sm font-semibold mb-4">02</span>
+                <h2 class="text-3xl md:text-4xl mb-4">Performance Marketing</h2>
+                <p class="text-slate-600 mb-6">Data-driven campaigns that deliver measurable ROI and scalable growth.</p>
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> SEO Optimization</li>
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Google & Meta Ads</li>
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Lead Generation</li>
+                </ul>
+                <button onclick="showPage('contact')" class="btn-primary">Scale My Brand</button>
+              </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center" id="pr">
+              <div class="reveal">
+                <span class="inline-block px-4 py-1 bg-rose-100 text-rose-600 rounded-full text-sm font-semibold mb-4">03</span>
+                <h2 class="text-3xl md:text-4xl mb-4">PR & Authority Building</h2>
+                <p class="text-slate-600 mb-6">Get featured in top media outlets and build unshakeable authority.</p>
+                <ul class="space-y-3 mb-6">
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Media Features (ABP, HT, etc.)</li>
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Business Awards & Recognition</li>
+                  <li class="flex items-center gap-3 text-slate-700"><span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span> Celebrity Collaborations</li>
+                </ul>
+                <button onclick="showPage('contact')" class="btn-primary">Build Authority</button>
+              </div>
+              <div class="reveal-right">
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PR Services" class="rounded-2xl shadow-xl w-full">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="page-blog" class="page">
+      <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 reveal">
+            <h1 class="text-4xl md:text-5xl mb-4">Insights That Drive Growth</h1>
+            <p class="text-slate-600">Expert strategies, industry trends, and actionable insights.</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-8">
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group reveal">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog" class="w-full aspect-video object-cover group-hover:scale-110 transition-transform duration-500">
+              </div>
+              <div class="p-6">
+                <span class="text-xs text-indigo-600 font-semibold uppercase">Growth</span>
+                <h3 class="text-xl font-bold mt-2 mb-3 hover:text-indigo-600 transition-colors cursor-pointer">How to Scale Your Brand in 2026</h3>
+                <p class="text-slate-500 text-sm">The definitive guide to building a scalable brand strategy for the coming year.</p>
+              </div>
+            </article>
+            
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group reveal" style="transition-delay: 0.1s;">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog" class="w-full aspect-video object-cover group-hover:scale-110 transition-transform duration-500">
+              </div>
+              <div class="p-6">
+                <span class="text-xs text-cyan-600 font-semibold uppercase">Marketing</span>
+                <h3 class="text-xl font-bold mt-2 mb-3 hover:text-indigo-600 transition-colors cursor-pointer">Why Performance Marketing is the Future</h3>
+                <p class="text-slate-500 text-sm">Understanding the shift towards data-driven marketing strategies.</p>
+              </div>
+            </article>
+            
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group reveal" style="transition-delay: 0.2s;">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog" class="w-full aspect-video object-cover group-hover:scale-110 transition-transform duration-500">
+              </div>
+              <div class="p-6">
+                <span class="text-xs text-rose-600 font-semibold uppercase">SEO</span>
+                <h3 class="text-xl font-bold mt-2 mb-3 hover:text-indigo-600 transition-colors cursor-pointer">SEO vs Paid Ads: What Works Better?</h3>
+                <p class="text-slate-500 text-sm">A comprehensive comparison to help you choose the right strategy.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page">
+      <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+          <div class="reveal">
+            <h1 class="text-4xl md:text-5xl mb-6">Let's Build Something Great Together</h1>
+            <p class="text-lg text-slate-600 mb-8">Book a free consultation and discover how we can scale your brand to new heights.</p>
+            
+            <div class="space-y-6 mb-10">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm text-slate-500">Phone</div>
+                  <div class="font-medium">+91 98765 43210</div>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm text-slate-500">Email</div>
+                  <div class="font-medium">hello@budgetpe.com</div>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm text-slate-500">Location</div>
+                  <div class="font-medium">Mumbai, Maharashtra, India</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reveal-right">
+            <form class="bg-slate-50 p-8 rounded-2xl" onsubmit="handleContact(event)">
+              <h2 class="text-2xl font-bold mb-6">Book Consultation</h2>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Full Name</label>
+                  <input type="text" placeholder="John Doe" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Email Address</label>
+                  <input type="email" placeholder="john@company.com" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Phone Number</label>
+                  <input type="tel" placeholder="+91 98765 43210" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Business Type</label>
+                  <select required>
+                    <option value="">Select type</option>
+                    <option value="startup">Startup</option>
+                    <option value="ecommerce">E-commerce</option>
+                    <option value="enterprise">Enterprise</option>
+                    <option value="personal">Personal Brand</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Monthly Budget</label>
+                  <select required>
+                    <option value="">Select budget</option>
+                    <option value="25k-50k">Rs 25k - 50k</option>
+                    <option value="50k-1l">Rs 50k - 1L</option>
+                    <option value="1l+">Rs 1L+</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-primary w-full">Book Consultation</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="logoGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#818cf8;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="100" rx="24" fill="url(#logoGradDark)"/>
+                <path d="M30 75V25H55C66.0457 25 75 33.9543 75 45V45C75 56.0457 66.0457 65 55 65H45V75H30Z" fill="white"/>
+                <path d="M45 50V35H52.5C57.1944 35 61 38.8056 61 43.5V43.5C61 48.1944 57.1944 52 52.5 52H45V50Z" fill="url(#logoGradDark)" fill-opacity="0.5"/>
+              </svg>
+              <span class="text-xl font-bold">Budgetpe</span>
+            </div>
+            <p class="text-slate-400 text-sm">Building market leaders through data-driven marketing and creative storytelling.</p>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li><button onclick="showPage('home')" class="hover:text-white transition-colors">Home</button></li>
+              <li><button onclick="showPage('about')" class="hover:text-white transition-colors">About Us</button></li>
+              <li><button onclick="showPage('services')" class="hover:text-white transition-colors">Services</button></li>
+              <li><button onclick="showPage('contact')" class="hover:text-white transition-colors">Contact</button></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-4">Services</h4>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li><button onclick="showPage('services')" class="hover:text-white transition-colors">Branding</button></li>
+              <li><button onclick="showPage('services')" class="hover:text-white transition-colors">Performance Marketing</button></li>
+              <li><button onclick="showPage('services')" class="hover:text-white transition-colors">PR & Media</button></li>
+              <li><button onclick="showPage('services')" class="hover:text-white transition-colors">Website Development</button></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-4">Connect</h4>
+            <div class="flex gap-4">
+              <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+          <p>© 2025 Budgetpe. All Rights Reserved.</p>
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Navigation Logic
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Show target
+      document.getElementById(`page-${pageId}`).classList.add('active');
+      
+      // Update Nav Links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.page === pageId) link.classList.add('active');
+      });
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Trigger reveals
+      setTimeout(initReveal, 100);
+    }
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.style.transform = menuOpen ? 'translateX(0)' : 'translateX(100%)';
+    });
+
+    function closeMenu() {
+      menuOpen = false;
+      mobileMenu.style.transform = 'translateX(100%)';
+    }
+
+    // Reveal on Scroll
+    function initReveal() {
+      const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    // Form Handler
+    function handleContact(e) {
+      e.preventDefault();
+      alert('Thank you! Our team will contact you shortly.');
+      e.target.reset();
+    }
+
+    // Initialize
+    window.addEventListener('load', initReveal);
+  </script>
+</body>
+</html>
